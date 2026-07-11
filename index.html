@@ -63,6 +63,13 @@
     </section>
 
     <section style="margin-top:42px">
+      <span class="gs-eyebrow">Panduan Interaktif</span>
+      <h2 class="gs-sec-title">Tutorial Penggunaan WebGIS</h2>
+      <p class="gs-sec-sub">Ikuti langkah demi langkah untuk memanfaatkan seluruh fitur GeoStunting, langsung dari halaman utama.</p>
+      <div class="gs-tut" id="tutStage"></div>
+    </section>
+
+    <section style="margin-top:42px">
       <div class="gs-panel gs-panel-pad" style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
         <div><h2 class="gs-sec-title" style="margin:0">Jelajahi Peta Interaktif</h2><p class="gs-sec-sub" style="margin:6px 0 0">Analisis data stunting secara spasial hingga tingkat kelurahan. Klik peta untuk memulai.</p></div>
         <a class="gs-btn" style="background:var(--teal);color:#fff" onclick="gotoPage('dashboard')">Buka Dashboard &rarr;</a>
@@ -198,6 +205,39 @@
       <div class="gs-edu-card"><div class="ic">&#9989;</div><h3>Pencegahan Stunting</h3><div class="gs-check"><div><span class="ck">&#10003;</span><span><b>ASI eksklusif</b> selama 6 bulan pertama.</span></div><div><span class="ck">&#10003;</span><span><b>Gizi seimbang &amp; MPASI</b> tepat waktu.</span></div><div><span class="ck">&#10003;</span><span><b>Rutin ke Posyandu</b> untuk pantau tumbuh kembang.</span></div><div><span class="ck">&#10003;</span><span><b>Air bersih &amp; sanitasi</b> yang layak.</span></div></div></div>
     </div>
     <div class="gs-didyou"><div class="big">19,8%</div><p><b>Tahukah kamu?</b> Prevalensi stunting nasional tahun 2024 sebesar 19,8% (SSGI), dan pemerintah menargetkan penurunan hingga 18,8% pada 2025 serta 14,2% pada 2029 (RPJMN 2025&ndash;2029). Kota Bandung mencatat prevalensi 22,8%, dengan Kecamatan Kiaracondong sebagai penyumbang kasus tertinggi.</p></div>
+
+    <!-- Timeline 1000 HPK -->
+    <div class="gs-edu-feat">
+      <span class="gs-eyebrow">Periode Emas</span>
+      <h2 class="gs-sec-title">1.000 Hari Pertama Kehidupan (HPK)</h2>
+      <p class="gs-sec-sub">Masa paling krusial untuk mencegah stunting &mdash; sejak kehamilan hingga anak berusia 2 tahun.</p>
+      <div class="gs-timeline">
+        <div class="gs-tl-item"><div class="gs-tl-dot">1</div><div class="gs-tl-card"><span class="gs-tl-when">&plusmn; 270 hari</span><h4>Masa Kehamilan</h4><p>Pemenuhan gizi ibu hamil, konsumsi tablet tambah darah, serta pemeriksaan kehamilan (ANC) secara rutin.</p></div></div>
+        <div class="gs-tl-item"><div class="gs-tl-dot">2</div><div class="gs-tl-card"><span class="gs-tl-when">0&ndash;6 bulan</span><h4>ASI Eksklusif</h4><p>Berikan hanya ASI tanpa tambahan makanan atau minuman lain selama enam bulan pertama.</p></div></div>
+        <div class="gs-tl-item"><div class="gs-tl-dot">3</div><div class="gs-tl-card"><span class="gs-tl-when">6&ndash;24 bulan</span><h4>MPASI &amp; Lanjutan ASI</h4><p>MPASI bergizi seimbang tepat waktu, lanjutkan ASI hingga 2 tahun, imunisasi lengkap, dan pantau tumbuh kembang di Posyandu.</p></div></div>
+      </div>
+    </div>
+
+    <!-- Kuis interaktif -->
+    <div class="gs-edu-feat">
+      <span class="gs-eyebrow">Kuis</span>
+      <h2 class="gs-sec-title">Uji Pemahamanmu</h2>
+      <p class="gs-sec-sub">Jawab beberapa pertanyaan singkat dan lihat skormu secara langsung.</p>
+      <div class="gs-quiz" id="quizStage"></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="gs-edu-feat">
+      <span class="gs-eyebrow">FAQ</span>
+      <h2 class="gs-sec-title">Pertanyaan yang Sering Diajukan</h2>
+      <div class="gs-faq">
+        <details><summary>Apa perbedaan stunting dan gizi buruk?</summary><p>Stunting adalah gangguan pertumbuhan kronis (tinggi badan tidak sesuai umur) akibat kekurangan gizi jangka panjang, sedangkan gizi buruk umumnya menggambarkan kondisi kekurangan gizi akut yang tercermin dari berat badan sangat rendah.</p></details>
+        <details><summary>Apakah stunting bisa disembuhkan?</summary><p>Dampak stunting sulit dipulihkan sepenuhnya setelah usia 2 tahun, sehingga pencegahan pada 1.000 HPK jauh lebih efektif. Intervensi gizi dan stimulasi tetap dapat memperbaiki kondisi anak.</p></details>
+        <details><summary>Bagaimana cara mengetahui anak mengalami stunting?</summary><p>Melalui pengukuran tinggi/panjang badan menurut umur di Posyandu atau fasilitas kesehatan. Anak dinyatakan stunting bila nilai <i>z-score</i> TB/U kurang dari &minus;2 standar deviasi.</p></details>
+        <details><summary>Apa peran Posyandu dalam pencegahan stunting?</summary><p>Posyandu memantau tumbuh kembang balita, memberikan imunisasi, penyuluhan gizi, serta pemberian makanan tambahan &mdash; garda terdepan deteksi dini stunting di tingkat masyarakat.</p></details>
+        <details><summary>Dari mana sumber data pada website ini?</summary><p>Data prevalensi stunting, kemiskinan, dan kepadatan penduduk bersumber dari instansi resmi (antara lain SSGI, DTSEN Kementerian Sosial RI, dan Kiaracondong Dalam Angka 2025), lalu dipetakan secara spasial dalam sistem WebGIS ini.</p></details>
+      </div>
+    </div>
   </div>
 </section>
 

@@ -171,3 +171,66 @@ document.addEventListener('fullscreenchange', function(){
     });
   }
 });
+
+
+// ===== Edukasi: tutorial interaktif =====
+var TUTORIAL=[
+  {ic:'\uD83D\uDCCA',t:'Buka Menu Dashboard',d:'Mulai dari Dashboard untuk melihat ringkasan angka kunci: jumlah kasus stunting, jumlah balita, prevalensi (%), serta kelurahan prioritas.',pg:'dashboard',btn:'Buka Dashboard'},
+  {ic:'\uD83D\uDD0E',t:'Cari & Filter Kelurahan',d:'Gunakan kolom pencarian atau filter kelurahan dan pilihan tahun (2022\u20132025) untuk melihat data spesifik per wilayah dan perubahannya antar tahun.',pg:'dashboard',btn:'Coba Filter'},
+  {ic:'\uD83D\uDDFA\uFE0F',t:'Jelajahi Peta WebGIS',d:'Pada menu Peta Sebaran, aktifkan atau nonaktifkan layer seperti prevalensi stunting, jangkauan Posyandu, dan Puskesmas. Klik area untuk melihat detailnya.',pg:'peta',btn:'Buka Peta'},
+  {ic:'\uD83D\uDCC8',t:'Analisis Data Pendukung',d:'Telusuri tabel Kemiskinan dan Kepadatan Penduduk di Dashboard untuk memahami faktor spasial yang berkaitan dengan risiko stunting.',pg:'dashboard',btn:'Lihat Analisis'},
+  {ic:'\u2B07\uFE0F',t:'Unduh Data (CSV)',d:'Setiap tabel memiliki tombol \u201CUnduh Data (CSV)\u201D sehingga kamu dapat mengolah data lebih lanjut untuk laporan maupun penelitian.',pg:'dashboard',btn:'Ke Dashboard'}
+];
+var tutIdx=0;
+function renderTut(){
+  var el=document.getElementById('tutStage');if(!el)return;
+  var n=TUTORIAL.length;if(tutIdx<0)tutIdx=0;if(tutIdx>n-1)tutIdx=n-1;
+  var s=TUTORIAL[tutIdx];
+  var dots='';for(var i=0;i<n;i++){dots+='<span class="gs-tut-dot'+(i===tutIdx?' on':'')+'" onclick="tutGo('+i+')"></span>';}
+  el.innerHTML='<div class="gs-tut-body"><div class="gs-tut-ic">'+s.ic+'</div>'+
+    '<div class="gs-tut-txt"><div class="gs-tut-step">Langkah '+(tutIdx+1)+' dari '+n+'</div>'+
+    '<h3>'+s.t+'</h3><p>'+s.d+'</p>'+
+    '<button class="gs-tut-open" onclick="gotoPage(\''+s.pg+'\')">'+s.btn+' &rarr;</button></div></div>'+
+    '<div class="gs-tut-foot"><button class="gs-tut-nav" onclick="tutMove(-1)"'+(tutIdx===0?' disabled':'')+'>&larr; Sebelumnya</button>'+
+    '<div class="gs-tut-dots">'+dots+'</div>'+
+    '<button class="gs-tut-nav primary" onclick="tutMove(1)"'+(tutIdx===n-1?' disabled':'')+'>Berikutnya &rarr;</button></div>';
+}
+function tutMove(d){tutIdx+=d;renderTut();}
+function tutGo(i){tutIdx=i;renderTut();}
+
+// ===== Edukasi: kuis interaktif =====
+var QUIZ=[
+  {q:'Apa definisi stunting?',opts:['Berat badan berlebih pada balita','Gagal tumbuh akibat kekurangan gizi kronis','Penyakit menular akut','Alergi makanan pada anak'],a:1,e:'Stunting adalah kondisi gagal tumbuh (tinggi badan di bawah standar usia) akibat kekurangan gizi kronis, terutama pada 1.000 HPK.'},
+  {q:'Kapan periode \u201C1.000 Hari Pertama Kehidupan\u201D berlangsung?',opts:['Sejak lahir hingga usia 3 tahun','Sejak kehamilan hingga usia 2 tahun','Usia 2 sampai 5 tahun','Satu tahun pertama setelah lahir'],a:1,e:'1.000 HPK dihitung sejak masa kehamilan (\u00B1270 hari) hingga anak berusia 2 tahun (730 hari).'},
+  {q:'Manakah upaya pencegahan stunting yang tepat?',opts:['Memberi MPASI sejak bayi baru lahir','ASI eksklusif selama 6 bulan pertama','Menghindari imunisasi','Mengurangi kunjungan ke Posyandu'],a:1,e:'ASI eksklusif selama 6 bulan pertama merupakan salah satu kunci utama pencegahan stunting.'},
+  {q:'Faktor spasial apa yang menonjol di wilayah padat seperti Kiaracondong?',opts:['Ketinggian wilayah','Kepadatan permukiman & sanitasi','Jarak ke pantai','Suhu udara'],a:1,e:'Di perkotaan padat, kepadatan permukiman, sanitasi, dan akses layanan kesehatan menjadi faktor spasial yang penting.'}
+];
+var quizIdx=0,quizScore=0,quizAns=false;
+function renderQuiz(){
+  var el=document.getElementById('quizStage');if(!el)return;
+  if(quizIdx>=QUIZ.length){
+    var pct=Math.round(quizScore/QUIZ.length*100);
+    var msg=pct>=75?'Hebat! Pemahamanmu tentang stunting sangat baik.':pct>=50?'Bagus! Terus tingkatkan pemahamanmu.':'Ayo pelajari lagi materi edukasi di atas.';
+    el.innerHTML='<div class="gs-quiz-done"><div class="gs-quiz-score">'+quizScore+'/'+QUIZ.length+'</div><p><b>'+msg+'</b></p><button class="gs-tut-nav primary" onclick="quizRestart()">Ulangi Kuis &#8635;</button></div>';
+    return;
+  }
+  var qz=QUIZ[quizIdx];var opts='';
+  qz.opts.forEach(function(o,i){opts+='<button class="gs-quiz-opt" data-i="'+i+'" onclick="quizPick('+i+')">'+o+'</button>';});
+  el.innerHTML='<div class="gs-quiz-head"><span class="gs-quiz-num">Soal '+(quizIdx+1)+' dari '+QUIZ.length+'</span><span class="gs-quiz-sc">Skor: '+quizScore+'</span></div>'+
+    '<h3 class="gs-quiz-q">'+qz.q+'</h3><div class="gs-quiz-opts">'+opts+'</div><div class="gs-quiz-fb" id="quizFb"></div>';
+  quizAns=false;
+}
+function quizPick(i){
+  if(quizAns)return;quizAns=true;
+  var qz=QUIZ[quizIdx];
+  var btns=document.querySelectorAll('#quizStage .gs-quiz-opt');
+  btns.forEach(function(b){var bi=+b.dataset.i;b.disabled=true;if(bi===qz.a)b.classList.add('correct');else if(bi===i)b.classList.add('wrong');});
+  if(i===qz.a)quizScore++;
+  var fb=document.getElementById('quizFb');
+  fb.innerHTML='<div class="gs-quiz-msg '+(i===qz.a?'ok':'no')+'">'+(i===qz.a?'&#10003; Benar! ':'&#10007; Kurang tepat. ')+qz.e+'</div>'+
+    '<button class="gs-tut-nav primary" onclick="quizNext()">'+(quizIdx===QUIZ.length-1?'Lihat Hasil':'Soal Berikutnya')+' &rarr;</button>';
+}
+function quizNext(){quizIdx++;renderQuiz();}
+function quizRestart(){quizIdx=0;quizScore=0;quizAns=false;renderQuiz();}
+
+renderTut();renderQuiz();
