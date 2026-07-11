@@ -115,6 +115,62 @@
         <table class="gs-tbl"><thead><tr><th>Kelurahan</th><th>Jumlah Balita</th><th>Kasus</th><th>Prevalensi</th><th>Ranking</th></tr></thead><tbody id="tblBody"></tbody></table><p id="tblNote" style="margin:12px 4px 0;font-size:12.5px;color:#64748b">Data tahun <b>2025</b>: <b>497 kasus stunting</b> dari 4.895 balita (prevalensi 10,2%). Tren total kasus 2022&rarr;2025: 217 &rarr; 432 &rarr; 616 &rarr; 497. Sumber: Publikasi Data Stunting Tahun 2022&ndash;2025 (e-PPGBM, Dinkes Kota Bandung).</p>
       </div>
     </div>
+
+    <!-- ====== KEMISKINAN & KESEJAHTERAAN ====== -->
+    <div style="margin-top:34px">
+      <span class="gs-eyebrow">Sosial Ekonomi</span>
+      <h2 class="gs-sec-title">Data Kemiskinan &amp; Kesejahteraan Keluarga</h2>
+      <p class="gs-sec-sub">Klasifikasi tingkat kesejahteraan keluarga per kelurahan berdasarkan pemeringkatan desil DTSEN &mdash; <b>Miskin</b> (Desil 1&ndash;4), <b>Cukup</b> (Desil 5), dan <b>Sejahtera</b> (Desil 6&ndash;10). Faktor sosial-ekonomi berkaitan erat dengan risiko stunting.</p>
+      <div class="gs-kpi-grid gs-kpi-grid-4">
+        <div class="gs-kpi k2"><div class="ic">&#128106;</div><div class="v">129.154</div><div class="l">Total Anggota Keluarga</div></div>
+        <div class="gs-kpi k5"><div class="ic">&#128546;</div><div class="v">26.782</div><div class="l">Keluarga Miskin (Desil 1&ndash;4)</div></div>
+        <div class="gs-kpi k3"><div class="ic">&#9878;</div><div class="v">13.967</div><div class="l">Cukup (Desil 5)</div></div>
+        <div class="gs-kpi k4"><div class="ic">&#127969;</div><div class="v">80.235</div><div class="l">Sejahtera (Desil 6&ndash;10)</div></div>
+      </div>
+      <div class="gs-pov">
+        <div class="gs-panel gs-panel-pad">
+          <h3>Komposisi Kesejahteraan per Kelurahan</h3>
+          <div id="povBars"></div>
+          <div class="gs-pov-legend">
+            <span><i style="background:#d73027"></i>Miskin (Desil 1&ndash;4)</span>
+            <span><i style="background:#f59e0b"></i>Cukup (Desil 5)</span>
+            <span><i style="background:#0d9488"></i>Sejahtera (Desil 6&ndash;10)</span>
+            <span><i style="background:#cbd5e1"></i>Belum Pemeringkatan</span>
+          </div>
+        </div>
+        <div class="gs-panel">
+          <div class="gs-table-wrap">
+            <div class="gs-table-head"><h3 style="margin:0;color:var(--navy)">Rincian per Kelurahan</h3><button class="gs-dl" onclick="downloadPovCSV()">&#11015; Unduh Data (CSV)</button></div>
+            <table class="gs-tbl gs-tbl-pov"><thead><tr><th>Kelurahan</th><th>Miskin</th><th>Cukup</th><th>Sejahtera</th><th>Belum</th><th>Anggota</th></tr></thead><tbody id="povBody"></tbody></table>
+            <p class="gs-pov-note">Sumber: <b>DTSEN Triwulan II, Kementerian Sosial RI</b>. Kategori mengikuti pemeringkatan desil kesejahteraan; &ldquo;Belum Pemeringkatan&rdquo; adalah keluarga yang belum masuk pemeringkatan desil.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== KEPADATAN PENDUDUK ====== -->
+    <div style="margin-top:34px">
+      <span class="gs-eyebrow">Demografi</span>
+      <h2 class="gs-sec-title">Kepadatan Penduduk</h2>
+      <p class="gs-sec-sub">Sebaran dan kepadatan penduduk per kelurahan di Kecamatan Kiaracondong. Kepadatan penduduk yang tinggi dapat memengaruhi akses layanan kesehatan dan sanitasi, faktor yang berkaitan dengan risiko stunting.</p>
+      <div class="gs-kpi-grid gs-kpi-grid-4">
+        <div class="gs-kpi k2"><div class="ic">&#128101;</div><div class="v">133.063</div><div class="l">Total Penduduk</div></div>
+        <div class="gs-kpi k3"><div class="ic">&#128506;</div><div class="v">5,80</div><div class="l">Luas Wilayah (km&sup2;)</div></div>
+        <div class="gs-kpi k4"><div class="ic">&#128200;</div><div class="v">22.942</div><div class="l">Kepadatan Rata-rata (jiwa/km&sup2;)</div></div>
+        <div class="gs-kpi k5"><div class="ic">&#128293;</div><div class="v">46.259</div><div class="l">Terpadat: Kebon Jayanti</div></div>
+      </div>
+      <div class="gs-panel gs-panel-pad" style="margin-top:14px">
+        <h3>Kepadatan Penduduk per Kelurahan (jiwa/km&sup2;)</h3>
+        <div id="densBars"></div>
+      </div>
+      <div class="gs-panel" style="margin-top:16px">
+        <div class="gs-table-wrap">
+          <div class="gs-table-head"><h3 style="margin:0;color:var(--navy)">Rincian Demografi per Kelurahan</h3><button class="gs-dl" onclick="downloadDensCSV()">&#11015; Unduh Data (CSV)</button></div>
+          <div style="overflow-x:auto"><table class="gs-tbl gs-tbl-dens"><thead><tr><th>Kelurahan</th><th>Luas (km&sup2;)</th><th>% Luas</th><th>Laki-laki</th><th>Perempuan</th><th>Jumlah</th><th>% Distribusi</th><th>Kepadatan (/km&sup2;)</th><th>Klasifikasi</th></tr></thead><tbody id="densBody"></tbody></table></div>
+          <p class="gs-dens-note">Sumber: <b>Kiaracondong Dalam Angka 2025</b>. Kepadatan = jumlah penduduk dibagi luas wilayah.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 

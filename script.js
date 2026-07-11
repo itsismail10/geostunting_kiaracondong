@@ -65,6 +65,43 @@ function renderAll(){renderMini();renderTable(curFilter);renderKPI();renderPrior
 
 function downloadCSV(){let c='Tahun,Kelurahan,Jumlah Balita,Kasus,Prevalensi (%),Ranking\n';YEARS.slice().sort().forEach(function(y){var d=DATA[y].slice().sort(function(a,b){return b.prev-a.prev;});d.forEach(function(k,i){c+=y+','+k.nama+','+k.balita+','+k.kasus+','+fmt(k.prev)+','+(i+1)+'\n';});});const b=new Blob([c],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='data-stunting-kiaracondong-2022-2025.csv';a.click();}
 
+// ===== Data kemiskinan & kesejahteraan keluarga (DTSEN Triwulan II Kemensos RI) =====
+const POV=[
+  {nama:'Babakan Sari',miskin:6686,cukup:3755,sejahtera:24370,belum:2469,total:37280},
+  {nama:'Sukapura',miskin:5155,cukup:3260,sejahtera:18201,belum:1459,total:28075},
+  {nama:'Babakan Surabaya',miskin:4226,cukup:2763,sejahtera:12387,belum:1340,total:20716},
+  {nama:'Cicaheum',miskin:4395,cukup:1668,sejahtera:10229,belum:1227,total:17519},
+  {nama:'Kebon Jayanti',miskin:3208,cukup:1376,sejahtera:7613,belum:773,total:12970},
+  {nama:'Kebon Kangkung',miskin:3112,cukup:1145,sejahtera:7435,belum:902,total:12594}
+];
+function idn(n){return Number(n).toLocaleString('id-ID');}
+function povPct(o,key){return o.total?(o[key]/o.total*100):0;}
+function renderPov(){
+  var s=POV.slice().sort(function(a,b){return povPct(b,'miskin')-povPct(a,'miskin');});
+  var bars='';
+  s.forEach(function(o){
+    var m=povPct(o,'miskin'),c=povPct(o,'cukup'),sj=povPct(o,'sejahtera'),bl=povPct(o,'belum');
+    bars+='<div class="gs-pov-row"><div class="gs-pov-name">'+o.nama+'<small>'+fmt(m)+'% miskin</small></div>'+
+      '<div class="gs-pov-stack">'+
+      '<div class="seg" style="width:'+m+'%;background:#d73027" title="Miskin: '+idn(o.miskin)+'"></div>'+
+      '<div class="seg" style="width:'+c+'%;background:#f59e0b" title="Cukup: '+idn(o.cukup)+'"></div>'+
+      '<div class="seg" style="width:'+sj+'%;background:#0d9488" title="Sejahtera: '+idn(o.sejahtera)+'"></div>'+
+      '<div class="seg" style="width:'+bl+'%;background:#cbd5e1" title="Belum Pemeringkatan: '+idn(o.belum)+'"></div>'+
+      '</div></div>';
+  });
+  var el=document.getElementById('povBars');if(el)el.innerHTML=bars;
+  var rows='';
+  s.forEach(function(o){rows+='<tr><td><b>'+o.nama+'</b></td><td>'+idn(o.miskin)+'</td><td>'+idn(o.cukup)+'</td><td>'+idn(o.sejahtera)+'</td><td>'+idn(o.belum)+'</td><td>'+idn(o.total)+'</td></tr>';});
+  rows+='<tr class="gs-pov-total"><td><b>TOTAL</b></td><td><b>26.782</b></td><td><b>13.967</b></td><td><b>80.235</b></td><td><b>8.170</b></td><td><b>129.154</b></td></tr>';
+  var tb=document.getElementById('povBody');if(tb)tb.innerHTML=rows;
+}
+function downloadPovCSV(){
+  var c='Kelurahan,Miskin (Desil 1-4),Cukup (Desil 5),Sejahtera (Desil 6-10),Belum Pemeringkatan,Anggota Keluarga\n';
+  POV.forEach(function(o){c+=o.nama+','+o.miskin+','+o.cukup+','+o.sejahtera+','+o.belum+','+o.total+'\n';});
+  c+='TOTAL,26782,13967,80235,8170,129154\n';
+  var b=new Blob([c],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='data-kemiskinan-kiaracondong.csv';a.click();
+}
+
 // ===== Navigasi antar halaman =====
 function nav(el){gotoPage(el.dataset.pg);return false;}
 function gotoPage(pg){
@@ -74,7 +111,40 @@ function gotoPage(pg){
   document.getElementById('gsmenu').classList.remove('open');
   window.scrollTo(0,0);
 }
-computeYear(2025);fillFilter();renderAll();
+// ===== Data kepadatan penduduk per kelurahan =====
+const DENS=[
+  {nama:'Babakan Sari',luas:1.15,pctLuas:19.83,l:19382,p:19363,jml:38745,pctPend:29.12,kepadatan:33691,klas:'TINGGI'},
+  {nama:'Sukapura',luas:2.01,pctLuas:34.65,l:14249,p:14115,jml:28364,pctPend:21.32,kepadatan:14111,klas:'RENDAH'},
+  {nama:'Babakan Surabaya',luas:0.83,pctLuas:14.31,l:10718,p:10667,jml:21385,pctPend:16.07,kepadatan:25765,klas:'TINGGI'},
+  {nama:'Cicaheum',luas:0.94,pctLuas:16.21,l:9032,p:8961,jml:17993,pctPend:13.52,kepadatan:19141,klas:'SEDANG'},
+  {nama:'Kebon Jayanti',luas:0.29,pctLuas:5,l:6725,p:6690,jml:13415,pctPend:10.08,kepadatan:46259,klas:'SANGAT PADAT'},
+  {nama:'Kebon Kangkung',luas:0.58,pctLuas:10,l:6544,p:6617,jml:13161,pctPend:9.89,kepadatan:22691,klas:'TINGGI'}
+];
+function fmt2(p){return Number(p).toFixed(2).replace('.',',');}
+function klasColor(k){k=(k||'').toUpperCase();return k==='SANGAT PADAT'?'#b91c1c':k==='TINGGI'?'#ef4444':k==='SEDANG'?'#f59e0b':'#0d9488';}
+function renderDens(){
+  var s=DENS.slice().sort(function(a,b){return b.kepadatan-a.kepadatan;});
+  var max=Math.max.apply(null,s.map(function(o){return o.kepadatan;}));
+  var bars='';
+  s.forEach(function(o){
+    var w=max?(o.kepadatan/max*100):0;
+    bars+='<div class="gs-dens-row"><div class="gs-dens-name">'+o.nama+'</div>'+
+      '<div class="gs-dens-track"><div class="gs-dens-fill" style="width:'+w+'%;background:'+klasColor(o.klas)+'"></div></div>'+
+      '<div class="gs-dens-val">'+idn(o.kepadatan)+'</div></div>';
+  });
+  var el=document.getElementById('densBars');if(el)el.innerHTML=bars;
+  var rows='';
+  s.forEach(function(o){rows+='<tr><td><b>'+o.nama+'</b></td><td>'+fmt2(o.luas)+'</td><td>'+fmt2(o.pctLuas)+'%</td><td>'+idn(o.l)+'</td><td>'+idn(o.p)+'</td><td>'+idn(o.jml)+'</td><td>'+fmt2(o.pctPend)+'%</td><td><b>'+idn(o.kepadatan)+'</b></td><td><span class="gs-dens-badge" style="background:'+klasColor(o.klas)+'">'+o.klas+'</span></td></tr>';});
+  rows+='<tr class="gs-pov-total"><td><b>KIARACONDONG</b></td><td><b>5,80</b></td><td><b>100%</b></td><td><b>66.650</b></td><td><b>66.413</b></td><td><b>133.063</b></td><td><b>100%</b></td><td><b>22.942</b></td><td><b>&mdash;</b></td></tr>';
+  var tb=document.getElementById('densBody');if(tb)tb.innerHTML=rows;
+}
+function downloadDensCSV(){
+  var c='Kelurahan,Luas (km2),% Luas,Laki-laki,Perempuan,Jumlah,% Distribusi Penduduk,Kepadatan (jiwa per km2),Klasifikasi\n';
+  DENS.forEach(function(o){c+=o.nama+','+o.luas+','+o.pctLuas+','+o.l+','+o.p+','+o.jml+','+o.pctPend+','+o.kepadatan+','+o.klas+'\n';});
+  c+='KIARACONDONG,5.80,100,66650,66413,133063,100,22942,-\n';
+  var b=new Blob([c],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kepadatan-penduduk-kiaracondong.csv';a.click();
+}
+computeYear(2025);fillFilter();renderAll();renderPov();renderDens();
 
 // ===== Fullscreen map =====
 function toggleFS(iframeId){
