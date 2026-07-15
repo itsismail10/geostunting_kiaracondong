@@ -976,9 +976,13 @@ body{font-family:"Poppins","Inter",ui-sans-serif,-apple-system,"Segoe UI",sans-s
 .gs-burger svg{width:26px;height:26px;}
 
 /* ---- Page switching ---- */
-.gs-page{display:none;animation:gsfade .35s ease;}
+.gs-page{display:none;animation:gsfade .4s ease;}
 .gs-page.active{display:block;}
-@keyframes gsfade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+@keyframes gsfade{from{opacity:0;}to{opacity:1;}}
+/* Scroll reveal (muncul saat di-scroll, seperti portfolio) */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform;}
+.reveal.in{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important;}}
 .gs-wrap{max-width:1180px;margin:0 auto;padding:32px 24px 64px;}
 
 /* ---- Hero ---- */

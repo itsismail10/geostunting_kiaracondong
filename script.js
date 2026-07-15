@@ -110,6 +110,7 @@ function gotoPage(pg){
   document.querySelectorAll('.gs-menu a').forEach(a=>a.classList.toggle('active',a.dataset.pg===pg));
   document.getElementById('gsmenu').classList.remove('open');
   window.scrollTo(0,0);
+  if(window.gsRevealScan)window.gsRevealScan(pg);
 }
 // ===== Data kepadatan penduduk per kelurahan =====
 const DENS=[
@@ -234,3 +235,36 @@ function quizNext(){quizIdx++;renderQuiz();}
 function quizRestart(){quizIdx=0;quizScore=0;quizAns=false;renderQuiz();}
 
 renderTut();renderQuiz();
+
+// ===== Scroll reveal (muncul saat di-scroll, seperti portfolio) =====
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var SEL='.gs-sec-title,.gs-sec-sub,.gs-eyebrow,.gs-about-card,.gs-panel,.gs-edu-card,.gs-feat,.gs-edu-feat,.gs-tl-item,.gs-src,.gs-step,.gs-kpi-grid,.gs-table-wrap,.gs-researcher,.gs-mini,.gs-priority,.gs-tut,.gs-quiz,.gs-timeline,.gs-map-wrap,.gs-pov,.gs-nna,.gs-dl,.gs-search,.gs-tool';
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.08,rootMargin:'0px 0px -6% 0px'});
+  function tag(root){
+    var nodes=(root||document).querySelectorAll(SEL);
+    var m=new Map();
+    nodes.forEach(function(n){
+      if(n.closest('.gs-nav')||n.dataset.rev)return;
+      n.dataset.rev='1';n.classList.add('reveal');
+      var c=m.get(n.parentNode)||0;
+      if(c>0)n.style.transitionDelay=Math.min(c*70,340)+'ms';
+      m.set(n.parentNode,c+1);
+      io.observe(n);
+    });
+  }
+  window.gsRevealScan=function(pg){
+    var p=pg?document.getElementById('page-'+pg):document;
+    tag(p);
+    requestAnimationFrame(function(){
+      (p||document).querySelectorAll('.reveal:not(.in)').forEach(function(n){
+        var r=n.getBoundingClientRect();
+        if(r.width&&r.top<window.innerHeight*0.96&&r.bottom>0){n.classList.add('in');io.unobserve(n);}
+      });
+    });
+  };
+  tag(document);
+  window.gsRevealScan();
+})();
