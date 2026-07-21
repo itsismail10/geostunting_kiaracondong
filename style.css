@@ -1267,3 +1267,10 @@ iframe.gs-map{border:0;width:100%;display:block;background:#eef2f6;}
 .gs-faq details[open] summary{border-bottom:1px solid #eef2f7;}
 .gs-faq details p{margin:0;padding:14px 18px 18px;color:#475569;font-size:14px;line-height:1.65;}
 @media (max-width:860px){.gs-timeline{grid-template-columns:1fr;}.gs-tut-body{flex-direction:column;gap:14px;}.gs-tut-ic{width:60px;height:60px;font-size:28px;}.gs-tut-foot{flex-wrap:wrap;justify-content:center;}}
+
+/* ===== Fullscreen: buat wrapper penuh agar tombol Keluar tetap terlihat ===== */
+.gs-map-wrap:fullscreen{width:100vw;height:100vh;background:#eef2f6;}
+.gs-map-wrap:fullscreen iframe.gs-map{height:100%!important;}
+.gs-map-wrap:-webkit-full-screen{width:100vw;height:100vh;background:#eef2f6;}
+.gs-map-wrap:-webkit-full-screen iframe.gs-map{height:100%!important;}
+.gs-map-wrap:fullscreen .gs-fs-btn,.gs-map-wrap:-webkit-full-screen .gs-fs-btn{bottom:24px;right:20px;padding:9px 16px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.35);}

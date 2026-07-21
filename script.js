@@ -185,10 +185,11 @@ computeYear(2025);fillFilter();renderAll();renderPov();renderDens();renderAir();
 function toggleFS(iframeId){
   const el = document.getElementById(iframeId);
   const btn = el.nextElementSibling;
-  const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+  const wrap = el.closest('.gs-map-wrap') || el.parentElement;
+  const req = wrap.requestFullscreen || wrap.webkitRequestFullscreen || wrap.mozRequestFullScreen || wrap.msRequestFullscreen;
   const isFs = document.fullscreenElement || document.webkitFullscreenElement;
   if(!isFs){
-    if(req) req.call(el);
+    if(req) req.call(wrap);
     btn.classList.add('is-fs');
     btn.querySelector('span').textContent='Keluar';
   } else {
