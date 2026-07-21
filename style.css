@@ -1274,3 +1274,9 @@ iframe.gs-map{border:0;width:100%;display:block;background:#eef2f6;}
 .gs-map-wrap:-webkit-full-screen{width:100vw;height:100vh;background:#eef2f6;}
 .gs-map-wrap:-webkit-full-screen iframe.gs-map{height:100%!important;}
 .gs-map-wrap:fullscreen .gs-fs-btn,.gs-map-wrap:-webkit-full-screen .gs-fs-btn{bottom:24px;right:20px;padding:9px 16px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.35);}
+
+/* ===== Fallback layar penuh untuk perangkat tanpa Fullscreen API (mis. iPhone/Safari) ===== */
+.gs-map-wrap.gs-pseudo-fs{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:99999;margin:0;border-radius:0;background:#eef2f6;}
+.gs-map-wrap.gs-pseudo-fs iframe.gs-map{width:100%!important;height:100%!important;}
+.gs-map-wrap.gs-pseudo-fs .gs-fs-btn{bottom:24px;right:20px;padding:9px 16px;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.35);}
+body.gs-fs-lock{overflow:hidden!important;}

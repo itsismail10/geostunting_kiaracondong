@@ -1,4 +1,4 @@
-/* GeoStunting map add-ons: initial fit, focus-to-kelurahan, compass (mata angin), GPS tracking */
+/* GeoStunting map add-ons: initial fit, focus-to-kelurahan, compass (mata angin), GPS tracking, resize */
 (function(){
   function normNama(s){return (s||'').toString().toLowerCase().replace(/[^a-z]/g,'');}
   function ready(){ try{ return (typeof map!=='undefined' && map && map.getSize && map.getSize() && typeof jsonSource_KecamatanKiaracondong_2!=='undefined'); }catch(e){ return false; } }
@@ -26,7 +26,12 @@
 
   window.gsFitKelurahan = function(nama){ (function w(n){ if(ready()){ fitKelurahan(nama); } else if(n>0){ setTimeout(function(){ w(n-1); },150); } })(30); };
   window.gsFitKecamatan = function(){ (function w(n){ if(ready()){ fitKecamatan(true); } else if(n>0){ setTimeout(function(){ w(n-1); },150); } })(30); };
-  window.addEventListener('message', function(ev){ var d = ev && ev.data; if(!d || d.type!=='gsFocusKel') return; window.gsFitKelurahan(d.nama); });
+  window.gsMapResize = function(){ (function w(n){ if(ready()){ try{ map.updateSize(); }catch(e){} } else if(n>0){ setTimeout(function(){ w(n-1); },100); } })(25); };
+  window.addEventListener('message', function(ev){
+    var d = ev && ev.data; if(!d) return;
+    if(d.type==='gsFocusKel'){ window.gsFitKelurahan(d.nama); }
+    else if(d.type==='gsResize'){ window.gsMapResize(); }
+  });
 
   /* ---------- Compass (mata angin) + GPS tracking ---------- */
   var COMPASS_SVG = '<svg class="gs-compass" viewBox="0 0 48 48" aria-hidden="true">'

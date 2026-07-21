@@ -181,30 +181,62 @@ function downloadAirCSV(){
 }
 computeYear(2025);fillFilter();renderAll();renderPov();renderDens();renderAir();
 
-// ===== Fullscreen map =====
+// ===== Fullscreen map (desktop: Fullscreen API; smartphone: fallback CSS) =====
+function gsSetFsBtn(btn, on){
+  if(!btn) return;
+  btn.classList.toggle('is-fs', on);
+  var sp = btn.querySelector('span'); if(sp) sp.textContent = on ? 'Keluar' : 'Layar Penuh';
+}
+function gsMapResize(iframe){
+  try{ if(iframe && iframe.contentWindow) iframe.contentWindow.postMessage({type:'gsResize'}, '*'); }catch(e){}
+}
+function gsEnterPseudoFS(wrap, iframe, btn){
+  wrap.classList.add('gs-pseudo-fs');
+  document.body.classList.add('gs-fs-lock');
+  gsSetFsBtn(btn, true);
+  setTimeout(function(){ gsMapResize(iframe); }, 60);
+  setTimeout(function(){ gsMapResize(iframe); }, 350);
+}
+function gsExitPseudoFS(wrap, iframe, btn){
+  wrap.classList.remove('gs-pseudo-fs');
+  document.body.classList.remove('gs-fs-lock');
+  gsSetFsBtn(btn, false);
+  setTimeout(function(){ gsMapResize(iframe); }, 60);
+}
 function toggleFS(iframeId){
-  const el = document.getElementById(iframeId);
-  const btn = el.nextElementSibling;
-  const wrap = el.closest('.gs-map-wrap') || el.parentElement;
-  const req = wrap.requestFullscreen || wrap.webkitRequestFullscreen || wrap.mozRequestFullScreen || wrap.msRequestFullscreen;
-  const isFs = document.fullscreenElement || document.webkitFullscreenElement;
-  if(!isFs){
-    if(req) req.call(wrap);
-    btn.classList.add('is-fs');
-    btn.querySelector('span').textContent='Keluar';
-  } else {
-    const ex = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+  var el = document.getElementById(iframeId);
+  var wrap = el.closest('.gs-map-wrap') || el.parentElement;
+  var btn = el.nextElementSibling;
+  var isPseudo = wrap.classList.contains('gs-pseudo-fs');
+  if(isPseudo){ gsExitPseudoFS(wrap, el, btn); return; }
+  var isNativeFs = document.fullscreenElement || document.webkitFullscreenElement;
+  if(isNativeFs){
+    var ex = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
     if(ex) ex.call(document);
-    btn.classList.remove('is-fs');
-    btn.querySelector('span').textContent='Layar Penuh';
+    gsSetFsBtn(btn, false);
+    setTimeout(function(){ gsMapResize(el); }, 60);
+    return;
+  }
+  var canNative = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && !!(wrap.requestFullscreen || wrap.webkitRequestFullscreen || wrap.msRequestFullscreen);
+  if(canNative){
+    var req = wrap.requestFullscreen || wrap.webkitRequestFullscreen || wrap.msRequestFullscreen;
+    try{
+      var r = req.call(wrap);
+      gsSetFsBtn(btn, true);
+      setTimeout(function(){ gsMapResize(el); }, 120);
+      if(r && r.catch){ r.catch(function(){ gsEnterPseudoFS(wrap, el, btn); }); }
+    }catch(e){ gsEnterPseudoFS(wrap, el, btn); }
+  } else {
+    gsEnterPseudoFS(wrap, el, btn);
   }
 }
-document.addEventListener('fullscreenchange', function(){
-  if(!document.fullscreenElement){
-    document.querySelectorAll('.gs-fs-btn').forEach(btn=>{
-      btn.classList.remove('is-fs');
-      btn.querySelector('span').textContent='Layar Penuh';
-    });
+function gsResetAllFsBtns(){ document.querySelectorAll('.gs-fs-btn').forEach(function(btn){ gsSetFsBtn(btn, false); }); }
+document.addEventListener('fullscreenchange', function(){ if(!document.fullscreenElement){ gsResetAllFsBtns(); } });
+document.addEventListener('webkitfullscreenchange', function(){ if(!document.webkitFullscreenElement){ gsResetAllFsBtns(); } });
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape' || e.keyCode===27){
+    var w = document.querySelector('.gs-map-wrap.gs-pseudo-fs');
+    if(w){ gsExitPseudoFS(w, w.querySelector('iframe.gs-map'), w.querySelector('.gs-fs-btn')); }
   }
 });
 
