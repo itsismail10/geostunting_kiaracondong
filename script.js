@@ -145,7 +145,41 @@ function downloadDensCSV(){
   c+='KIARACONDONG,5.80,100,66650,66413,133063,100,22942,-\n';
   var b=new Blob([c],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='kepadatan-penduduk-kiaracondong.csv';a.click();
 }
-computeYear(2025);fillFilter();renderAll();renderPov();renderDens();
+// ===== Data akses sarana air minum (TW 2 Tahun 2026, Dinkes Kota Bandung) =====
+const AIR=[
+  {nama:'Babakan Sari',kk:6603,ada:6537,ikl:4911,kkms:5011,pct:75.89,prev:10.25},
+  {nama:'Babakan Surabaya',kk:4667,ada:4620,ikl:3475,kkms:3601,pct:77.16,prev:7.97},
+  {nama:'Cicaheum',kk:4351,ada:4307,ikl:3239,kkms:3286,pct:75.52,prev:7.40},
+  {nama:'Kebon Kangkung',kk:2850,ada:2822,ikl:2125,kkms:2196,pct:77.05,prev:13.90},
+  {nama:'Kebon Jayanti',kk:2237,ada:2215,ikl:1667,kkms:1673,pct:74.79,prev:14.90},
+  {nama:'Sukapura',kk:6324,ada:6261,ikl:4706,kkms:4791,pct:75.76,prev:9.19}
+];
+function airColor(p){return p>=77?'#0d9488':p>=76?'#22a58b':p>=75?'#f59e0b':'#ef4444';}
+function renderAir(){
+  var s=AIR.slice().sort(function(a,b){return b.pct-a.pct;});
+  var min=Math.min.apply(null,s.map(function(o){return o.pct;}));
+  var max=Math.max.apply(null,s.map(function(o){return o.pct;}));
+  var bars='';
+  s.forEach(function(o){
+    var w=45+((o.pct-min)/((max-min)||1))*55;
+    bars+='<div class="gs-dens-row"><div class="gs-dens-name">'+o.nama+'</div>'+
+      '<div class="gs-dens-track"><div class="gs-dens-fill" style="width:'+w.toFixed(0)+'%;background:'+airColor(o.pct)+'"></div></div>'+
+      '<div class="gs-dens-val">'+fmt2(o.pct)+'%</div></div>';
+  });
+  var el=document.getElementById('airBars');if(el)el.innerHTML=bars;
+  var rows='';
+  var sp=AIR.slice().sort(function(a,b){return b.prev-a.prev;});
+  sp.forEach(function(o){rows+='<tr><td><b>'+o.nama+'</b></td><td>'+idn(o.kk)+'</td><td>'+idn(o.ada)+'</td><td>'+idn(o.ikl)+'</td><td>'+idn(o.kkms)+'</td><td><b>'+fmt2(o.pct)+'%</b></td><td>'+fmt(o.prev)+'%</td></tr>';});
+  rows+='<tr class="gs-pov-total"><td><b>KIARACONDONG</b></td><td><b>27.032</b></td><td><b>26.762</b></td><td><b>20.124</b></td><td><b>20.558</b></td><td><b>76,03%</b></td><td><b>10,2%</b></td></tr>';
+  var tb=document.getElementById('airBody');if(tb)tb.innerHTML=rows;
+}
+function downloadAirCSV(){
+  var c='Kelurahan,Jumlah KK,Sarana Air Minum Ada,Diawasi/IKL,KK Akses Sarana MS,% Akses Air Minum MS,Prevalensi Stunting (%)\n';
+  AIR.forEach(function(o){c+=o.nama+','+o.kk+','+o.ada+','+o.ikl+','+o.kkms+','+o.pct+','+o.prev+'\n';});
+  c+='KIARACONDONG,27032,26762,20124,20558,76.03,10.2\n';
+  var b=new Blob([c],{type:'text/csv'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='akses-air-minum-kiaracondong-tw2-2026.csv';a.click();
+}
+computeYear(2025);fillFilter();renderAll();renderPov();renderDens();renderAir();
 
 // ===== Fullscreen map =====
 function toggleFS(iframeId){
